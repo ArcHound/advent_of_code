@@ -51,6 +51,41 @@ class Interval:
         )
 
     @classmethod
+    def intersection(
+        cls, a: Interval, b: Interval
+    ) -> tuple[Interval, list[Interval], list[Interval]]:
+        # returns intersecting interval, intervals only in a, intervals only in b
+        result = None
+        only_a = [a]
+        only_b = [b]
+        if cls.overlap(a, b):
+            if a.contains(b):
+                result = b
+                only_a = list()
+                if a.start != b.start:
+                    only_a.append(Interval(a.start, b.start))
+                if a.end != b.end:
+                    only_a.append(Interval(b.end, a.end))
+                only_b = list()
+            elif b.contains(a):
+                result = a
+                only_b = list()
+                if a.start != b.start:
+                    only_b.append(Interval(b.start, a.start))
+                if a.end != b.end:
+                    only_b.append(Interval(a.end, b.end))
+                only_a = list()
+            elif b.contains_val(a.start):
+                result = Interval(a.start, b.end)
+                only_b = [Interval(b.start, a.start)]
+                only_a = [Interval(b.end, a.end)]
+            elif a.contains_val(b.start):
+                result = Interval(b.start, a.end)
+                only_b = [Interval(a.end, b.end)]
+                only_a = [Interval(a.start, b.start)]
+        return result, only_a, only_b
+
+    @classmethod
     def join(cls, a: Interval, b: Interval) -> Interval:
         """If intervals overlap or connect ((a,b) and (b,c)) joins them into one interval, else None"""
         if cls.overlap(a, b) or a.end == b.start or b.end == a.start:

@@ -331,6 +331,75 @@ def test_interval_overlap():
             )
 
 
+def test_interval_intersection():
+    cases = [
+        {
+            "label": "middle",
+            "input": {"a": Interval(0, 10), "b": Interval(1, 6)},
+            "output": (Interval(1, 6), [Interval(0, 1), Interval(6, 10)], []),
+            "ex": None,
+        },
+        {
+            "label": "start edge",
+            "input": {"a": Interval(0, 10), "b": Interval(0, 6)},
+            "output": (Interval(0, 6), [Interval(6, 10)], []),
+            "ex": None,
+        },
+        {
+            "label": "end edge",
+            "input": {"a": Interval(0, 10), "b": Interval(1, 10)},
+            "output": (Interval(1, 10), [Interval(0, 1)], []),
+            "ex": None,
+        },
+        {
+            "label": "identity",
+            "input": {"a": Interval(0, 10), "b": Interval(0, 10)},
+            "output": (Interval(0, 10), [], []),
+            "ex": None,
+        },
+        {
+            "label": "outward contain",
+            "input": {"a": Interval(0, 10), "b": Interval(-1, 12)},
+            "output": (Interval(0, 10), [], [Interval(-1, 0), Interval(10, 12)]),
+            "ex": None,
+        },
+        {
+            "label": "outward contain, same end",
+            "input": {"a": Interval(0, 10), "b": Interval(-1, 10)},
+            "output": (Interval(0, 10), [], [Interval(-1, 0)]),
+            "ex": None,
+        },
+        {
+            "label": "outward contain, same start",
+            "input": {"a": Interval(0, 10), "b": Interval(0, 12)},
+            "output": (Interval(0, 10), [], [Interval(10, 12)]),
+            "ex": None,
+        },
+        {
+            "label": "intersection",
+            "input": {"a": Interval(0, 10), "b": Interval(8, 12)},
+            "output": (Interval(8, 10), [Interval(0, 8)], [Interval(10, 12)]),
+            "ex": None,
+        },
+        {
+            "label": "disjoined",
+            "input": {"a": Interval(0, 10), "b": Interval(12, 16)},
+            "output": (None, [Interval(0, 10)], [Interval(12, 16)]),
+            "ex": None,
+        },
+    ]
+    for case in cases:
+        try:
+            output = Interval.intersection(**case["input"])
+            assert output == case["output"], "case '{}', output: exp {}, got {}".format(
+                case["label"], case["output"], output
+            )
+        except Exception as e:
+            assert type(e) == case["ex"], "case '{}', ex: exp {}, got {}".format(
+                case["label"], case["ex"], type(e)
+            )
+
+
 def test_interval_join():
     cases = [
         {

@@ -203,6 +203,138 @@ def test_v_cp_sign():
             )
 
 
+def test_rotate_point():
+    cases = [
+        {
+            "label": "x,90 full",
+            "input": {"point": (1, 2, 3), "axis": 0, "angle": 90},
+            "output": (1, -3, 2),
+            "ex": None,
+        },
+        {
+            "label": "x,180 full",
+            "input": {"point": (1, 2, 3), "axis": 0, "angle": 180},
+            "output": (1, -2, -3),
+            "ex": None,
+        },
+        {
+            "label": "x,270 full",
+            "input": {"point": (1, 2, 3), "axis": 0, "angle": 270},
+            "output": (1, 3, -2),
+            "ex": None,
+        },
+        {
+            "label": "y,90 full",
+            "input": {"point": (1, 2, 3), "axis": 1, "angle": 90},
+            "output": (3, 2, -1),
+            "ex": None,
+        },
+        {
+            "label": "y,180 full",
+            "input": {"point": (1, 2, 3), "axis": 1, "angle": 180},
+            "output": (-1, 2, -3),
+            "ex": None,
+        },
+        {
+            "label": "y,270 full",
+            "input": {"point": (1, 2, 3), "axis": 1, "angle": 270},
+            "output": (-3, 2, 1),
+            "ex": None,
+        },
+        {
+            "label": "z,90 full",
+            "input": {"point": (1, 2, 3), "axis": 2, "angle": 90},
+            "output": (-2, 1, 3),
+            "ex": None,
+        },
+        {
+            "label": "z,180 full",
+            "input": {"point": (1, 2, 3), "axis": 2, "angle": 180},
+            "output": (-1, -2, 3),
+            "ex": None,
+        },
+        {
+            "label": "z,270 full",
+            "input": {"point": (1, 2, 3), "axis": 2, "angle": 270},
+            "output": (2, -1, 3),
+            "ex": None,
+        },
+    ]
+    for case in cases:
+        try:
+            output = rotate_point(**case["input"])
+            assert output == case["output"], "case '{}', output: exp {}, got {}".format(
+                case["label"], case["output"], output
+            )
+        except Exception as e:
+            assert type(e) == case["ex"], "case '{}', ex: exp {}, got {}".format(
+                case["label"], case["ex"], type(e)
+            )
+
+
+def test_get_all_cube_rotations():
+    cases = [
+        {
+            "label": "simple",
+            "input": {"point": (1, 2, 3)},
+            "output": [
+                Point3d(x=1, y=2, z=3),
+                Point3d(x=-2, y=1, z=3),
+                Point3d(x=-1, y=-2, z=3),
+                Point3d(x=2, y=-1, z=3),
+                Point3d(x=1, y=-3, z=2),
+                Point3d(x=1, y=-3, z=2),
+                Point3d(x=3, y=1, z=2),
+                Point3d(x=1, y=-3, z=2),
+                Point3d(x=-1, y=3, z=2),
+                Point3d(x=1, y=-3, z=2),
+                Point3d(x=-3, y=-1, z=2),
+                Point3d(x=1, y=-2, z=-3),
+                Point3d(x=1, y=-2, z=-3),
+                Point3d(x=2, y=1, z=-3),
+                Point3d(x=1, y=-2, z=-3),
+                Point3d(x=-1, y=2, z=-3),
+                Point3d(x=1, y=-2, z=-3),
+                Point3d(x=-2, y=-1, z=-3),
+                Point3d(x=1, y=3, z=-2),
+                Point3d(x=1, y=3, z=-2),
+                Point3d(x=-3, y=1, z=-2),
+                Point3d(x=1, y=3, z=-2),
+                Point3d(x=-1, y=-3, z=-2),
+                Point3d(x=1, y=3, z=-2),
+                Point3d(x=3, y=-1, z=-2),
+                Point3d(x=3, y=2, z=-1),
+                Point3d(x=3, y=2, z=-1),
+                Point3d(x=-2, y=3, z=-1),
+                Point3d(x=3, y=2, z=-1),
+                Point3d(x=-3, y=-2, z=-1),
+                Point3d(x=3, y=2, z=-1),
+                Point3d(x=2, y=-3, z=-1),
+                Point3d(x=-3, y=2, z=1),
+                Point3d(x=-3, y=2, z=1),
+                Point3d(x=-2, y=-3, z=1),
+                Point3d(x=-3, y=2, z=1),
+                Point3d(x=3, y=-2, z=1),
+                Point3d(x=-3, y=2, z=1),
+                Point3d(x=2, y=3, z=1),
+            ],
+            "ex": None,
+        },
+    ]
+    for case in cases:
+        try:
+            output = get_all_cube_rotations(**case["input"])
+            assert set(output) == set(case["output"]), (
+                "case '{}', output: exp {}, got {}".format(
+                    case["label"], case["output"], output
+                )
+            )
+        except Exception as e:
+            assert type(e) == case["ex"], "case '{}', ex: exp {}, got {}".format(
+                case["label"], case["ex"], type(e)
+            )
+
+
 # def test_v_nearbycube():
 #     cases = [
 #         {

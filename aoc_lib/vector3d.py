@@ -135,5 +135,5 @@ def get_all_cube_rotations(point):
         new_p = Point3d._make(point)
         for axis, angle in rotations:
             new_p = rotate_point(new_p, axis, angle)
-            results.append(new_p)
+        results.append(new_p)
     return results

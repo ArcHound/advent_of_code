@@ -283,39 +283,24 @@ def test_get_all_cube_rotations():
                 Point3d(x=-1, y=-2, z=3),
                 Point3d(x=2, y=-1, z=3),
                 Point3d(x=1, y=-3, z=2),
-                Point3d(x=1, y=-3, z=2),
                 Point3d(x=3, y=1, z=2),
-                Point3d(x=1, y=-3, z=2),
                 Point3d(x=-1, y=3, z=2),
-                Point3d(x=1, y=-3, z=2),
                 Point3d(x=-3, y=-1, z=2),
                 Point3d(x=1, y=-2, z=-3),
-                Point3d(x=1, y=-2, z=-3),
                 Point3d(x=2, y=1, z=-3),
-                Point3d(x=1, y=-2, z=-3),
                 Point3d(x=-1, y=2, z=-3),
-                Point3d(x=1, y=-2, z=-3),
                 Point3d(x=-2, y=-1, z=-3),
                 Point3d(x=1, y=3, z=-2),
-                Point3d(x=1, y=3, z=-2),
                 Point3d(x=-3, y=1, z=-2),
-                Point3d(x=1, y=3, z=-2),
                 Point3d(x=-1, y=-3, z=-2),
-                Point3d(x=1, y=3, z=-2),
                 Point3d(x=3, y=-1, z=-2),
                 Point3d(x=3, y=2, z=-1),
-                Point3d(x=3, y=2, z=-1),
                 Point3d(x=-2, y=3, z=-1),
-                Point3d(x=3, y=2, z=-1),
                 Point3d(x=-3, y=-2, z=-1),
-                Point3d(x=3, y=2, z=-1),
                 Point3d(x=2, y=-3, z=-1),
                 Point3d(x=-3, y=2, z=1),
-                Point3d(x=-3, y=2, z=1),
                 Point3d(x=-2, y=-3, z=1),
-                Point3d(x=-3, y=2, z=1),
                 Point3d(x=3, y=-2, z=1),
-                Point3d(x=-3, y=2, z=1),
                 Point3d(x=2, y=3, z=1),
             ],
             "ex": None,
@@ -324,6 +309,7 @@ def test_get_all_cube_rotations():
     for case in cases:
         try:
             output = get_all_cube_rotations(**case["input"])
+            assert len(set(output)) == 24
             assert set(output) == set(case["output"]), (
                 "case '{}', output: exp {}, got {}".format(
                     case["label"], case["output"], output
